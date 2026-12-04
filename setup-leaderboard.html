@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up shared leaderboard</title>
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:620px;margin:40px auto;
+      padding:0 18px;color:#20242e;line-height:1.6}
+    h1{font-size:1.5rem}
+    button{font-size:1rem;font-weight:600;background:#2f9e6b;color:#fff;border:0;border-radius:10px;
+      padding:12px 22px;cursor:pointer}
+    button:hover{background:#1f7d54}
+    code,pre{background:#f2f4f8;border:1px solid #e1e5ee;border-radius:8px;padding:2px 6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+    pre{padding:12px 14px;white-space:pre-wrap;word-break:break-word}
+    .ok{color:#1f7d54}.err{color:#c0392b}
+    ol{padding-left:20px}
+  </style>
+</head>
+<body>
+  <h1>🏆 Set up the shared leaderboard</h1>
+  <p>This creates one free, keyless online store (via <code>jsonblob.com</code>) that everyone's scores
+     post to. You only do this once.</p>
+  <ol>
+    <li>Click the button below.</li>
+    <li>Copy the generated ID.</li>
+    <li>Open <code>config.js</code>, set <code>mode:"jsonblob"</code> and paste the ID into
+        <code>jsonblobId</code>.</li>
+    <li>Commit &amp; push. Done — the board is now shared.</li>
+  </ol>
+  <p><button id="create">Create shared leaderboard</button></p>
+  <div id="out"></div>
+
+  <script>
+    document.getElementById("create").addEventListener("click", function () {
+      var out = document.getElementById("out");
+      out.innerHTML = "Creating…";
+      fetch("https://jsonblob.com/api/jsonBlob", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ full: [], half: [], quarter: [] })
+      }).then(function (r) {
+        var loc = r.headers.get("Location");
+        var id = loc ? loc.split("/").pop() : null;
+        if (!id) throw new Error("No ID returned (status " + r.status + ")");
+        out.innerHTML = '<p class="ok">✓ Created! Your leaderboard ID:</p>' +
+          "<pre>" + id + "</pre>" +
+          "<p>Paste it into <code>config.js</code> like this, then commit &amp; push:</p>" +
+          '<pre>window.EXAM_CONFIG = {\n  leaderboard: {\n    mode: "jsonblob",\n    jsonblobId: "' + id + '"\n  }\n};</pre>';
+      }).catch(function (e) {
+        out.innerHTML = '<p class="err">Could not create it automatically (' + e.message + ').</p>' +
+          "<p>jsonblob may be blocking the request. You can instead use a free Supabase table or jsonbin.io " +
+          "bin and point the app at it — or just keep the per-device board.</p>";
+      });
+    });
+  </script>
+</body>
+</html>

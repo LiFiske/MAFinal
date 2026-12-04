@@ -1,92 +1,65 @@
-# Managerial Accounting Practice
+# Cone & Confetti — Managerial Accounting Practice
 
-A one-question-at-a-time practice site for a **Managerial Accounting** final — built from
-the in-class homework, **Chapters 1–14**. Dark colour scheme, sans-serif, phone-friendly.
+A timed, exam-style practice site built around the instructor's practice exam
+(**The Cone & Confetti Co.** — 10 multiple-choice + 5 problems, 100 points).
+`index.html` is the exam app; the older flashcard tool lives at `flashcards.html`.
 
-Chapters: 1 Intro · 2 Job-Order Costing · 3 Process Costing · 4 CVP · 5 Variable Costing ·
-6 Cost Allocation · 7 Decision Making · 8 Pricing · 9 Capital Budgeting · 10 Budgeting ·
-11 Standard Costs & Variances · 12 Decentralization (ROI/EVA) · 13 Statement of Cash Flows ·
-14 Financial Statement Analysis.
+## What it does
 
-> Notes on sources: Chapter 6 has no lecture deck (tips written from the concepts). Chapter 10
-> has no Excel homework, so its problems are built to the lecture's master-budget formulas.
-> Chapters 13–14 came as blank student templates (no answer key), so those solutions were
-> computed and checked by hand.
-
-## Difficulty levels
-
-| Level | What you get | Source |
-|------|--------------|--------|
-| **Easy** | The homework question **+ a "Professor's Tip"** button that points you in the right direction | Excel homework, tips grounded in the lecture PowerPoints |
-| **Medium** | The same homework questions, **no tips** | Excel homework |
-| **Hard** | **New, invented problems** on the same lesson plan (different companies & numbers) with full solutions | Written to mirror the homework concepts |
-| **Concepts** | **Multiple-choice** questions that test *understanding* (what a ratio measures, when a variance is favorable, etc.) with instant right/wrong + an explanation | Written per chapter; auto-grades into the Cheat-Sheet Report |
-
-The **Cheat-Sheet Report** button turns your Got-it / Review-again marks (from every mode,
-including Concepts) into a strengths-and-weaknesses breakdown by chapter and topic — so you can
-decide what belongs on your one-page cheat sheet. It has a Print view.
-
-Every question has a **Reveal Solution** button with the full worked answer, optional
-**numeric self-check** fields (type a number → ✓ / ✗), and a **self-grade** tally
-(stored in your browser).
+- **Three lengths** — Full (2 hr 30 min), Half (1 hr 15 min), Quarter (~37 min). Shorter
+  modes use fewer questions and proportionally less time, so you can practice when you
+  don't have 2.5 hours.
+- **Two parts with a break** — Part I (multiple choice), a short break, then Part II
+  (problems) — mirroring the real exam.
+- **Timer** with a reminder every 30 minutes (a 5-second popup that doesn't block the
+  question) and a 10-second sound before each section ends (`endtimer.mp3`).
+- **Keyboard calculator** (🧮, bottom-right) — type expressions, numpad friendly.
+- **Mini-spreadsheet** for the problems — supports `=SUM(B2:B5)`, `A7*$B$8`, ranges, and
+  arithmetic, with Enter/↑/↓ navigation.
+- **Self-graded problems** — compare your work to the worked solution and award yourself
+  full / partial / no credit (multiple choice is graded automatically).
+- **Leaderboard** — arcade-style: enter up to 5 initials; a separate board per exam length.
+- **Pidge the pigeon** greets you on the home page and walks you through the **review**
+  (a green/red grid of every question; click any to see your answer vs. the solution),
+  pointing out what to work on.
 
 ## Files
 
 ```
-index.html          the page
-styles.css          the colour scheme & layout
-app.js              the logic (chapter chips are generated automatically)
-questions.js        the question bank for Chapters 1–2
-questions_ch03.js   Chapter 3   ← one file per chapter; copy one to add more
-   …                   …
-questions_ch14.js   Chapter 14
+index.html            the exam app
+exam.css              styles
+examdata.js           exam content: MC, answer key, problems, worked solutions, exam modes
+examapp.js            engine: screens, timer, audio, scoring, review
+calculator.js         keyboard calculator
+spreadsheet.js        mini-spreadsheet + formula engine
+mascot.js             Pidge (the pigeon SVG + speech)
+leaderboard.js        leaderboard store (local or shared)
+config.js             leaderboard configuration  ← edit to turn on the shared board
+setup-leaderboard.html one-click helper to create the shared store
+endtimer.mp3          the end-of-section sound
+flashcards.html + questions*.js + app.js + styles.css   the earlier flashcard tool
 ```
 
-Each `questions_chNN.js` just pushes its questions onto `window.QUESTION_BANK` (`.homework`
-for Easy/Medium, `.hard` for Hard). To add a chapter, copy an existing file, change the
-`chapter` numbers and content, and add one `<script>` tag for it in `index.html`. The chapter
-filter buttons build themselves from whatever chapters are present.
+## Leaderboard: local vs. shared
 
-It is a **static site** — no server, no build step. Double-click `index.html` to run it
-locally, or publish it on the web for free with GitHub Pages.
+Out of the box the leaderboard is **per-device** (saved in each browser — works instantly,
+no setup). To make it **shared** so classmates see one combined board:
 
-## Publish on GitHub Pages
+1. Open **`setup-leaderboard.html`** in your browser and click *Create shared leaderboard*.
+2. Copy the ID it shows you.
+3. In **`config.js`**, set `mode: "jsonblob"` and paste the ID into `jsonblobId`.
+4. Commit & push. The board is now shared for everyone.
 
-1. Create a repository on GitHub (e.g. `accounting-final-practice`) and upload these files
-   (they must sit at the **root** of the repo, with `index.html` at the top level).
+(The shared store is a free, keyless JSON blob. If you'd rather use something more durable,
+the same `config.js` / `leaderboard.js` can point at any JSON endpoint — e.g. a free
+Supabase table.)
 
-   From this folder you can also do it by command line:
+## Hosting
 
-   ```powershell
-   git init
-   git add .
-   git commit -m "Managerial accounting practice site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
+It's a static site — deploy with GitHub Pages (Settings → Pages → `main` / root). Everything
+runs client-side.
 
-2. On GitHub: **Settings → Pages → Build and deployment**.
-   Set **Source = Deploy from a branch**, **Branch = `main`**, **Folder = `/ (root)`**, then **Save**.
+## Adding / editing exam content
 
-3. Wait ~1 minute. Your site goes live at:
-
-   ```
-   https://<your-username>.github.io/<your-repo>/
-   ```
-
-   Open that link on your laptop or phone, and share it with classmates.
-
-## Adding more chapters / questions
-
-Open `questions.js`. There are two lists:
-
-- `homework` — the in-class problems (used by **Easy** and **Medium**). Give each a `tip`.
-- `hard` — your invented practice problems.
-
-Copy any existing question object, change the fields, and set `chapter: 3` (etc.). The
-chapter filter and navigation pick it up automatically — no other code changes needed.
-
-Each `checks` entry is an optional auto-graded numeric field:
-`{ label, answer, tol, fmt }` where `tol` is the allowed ± difference and `fmt` is
-`"money"` or `"num"`.
+All questions, answers, and solutions are in **`examdata.js`**. Each exam length (which
+questions, how many minutes per part) is defined under `modes` at the bottom of that file.
