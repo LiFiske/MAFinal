@@ -10,11 +10,43 @@
 
   /* ----------------------------- state ----------------------------- */
   var S = {};
+
+  // Fisher–Yates shuffle on a copy.
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Build the question lists for a mode. Full = the whole bank in the
+  // instructor's order; half & quarter = a fresh random draw each time, so
+  // repeated runs aren't the same questions. Problems are renumbered to their
+  // display position so labels stay sequential (Problem 1, 2, ...).
+  function buildLists(mode) {
+    var cfg = EXAM.modes[mode], mcList, probList;
+    if (mode === "full") {
+      mcList   = cfg.mc.map(function (i) { return EXAM.mc[i]; });
+      probList = cfg.problems.map(function (i) { return EXAM.problems[i]; });
+    } else {
+      mcList   = shuffle(EXAM.mc).slice(0, cfg.mc.length);
+      probList = shuffle(EXAM.problems).slice(0, cfg.problems.length);
+    }
+    probList = probList.map(function (p, i) {
+      var c = {}; for (var k in p) { if (p.hasOwnProperty(k)) c[k] = p[k]; }
+      c.num = i + 1; return c;
+    });
+    return { mcList: mcList, probList: probList };
+  }
+
   function resetState(mode) {
+    var lists = buildLists(mode);
     S = {
       mode: mode, cfg: EXAM.modes[mode],
-      mcList: EXAM.modes[mode].mc.map(function (i) { return EXAM.mc[i]; }),
-      probList: EXAM.modes[mode].problems.map(function (i) { return EXAM.problems[i]; }),
+      mcList: lists.mcList,
+      probList: lists.probList,
       part: null, idx: 0,
       answersMC: {}, sheetData: {}, probAnswers: {}, grades: {},
       activeElapsed: 0, reminderMark: 0,
