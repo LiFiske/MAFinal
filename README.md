@@ -18,7 +18,7 @@ A timed, exam-style practice site built around the instructor's practice-exam ba
   arithmetic, with Enter/↑/↓ navigation.
 - **Self-graded problems** — compare your work to the worked solution and award yourself
   full / partial / no credit (multiple choice is graded automatically).
-- **Focus runner** (🏃 "Focus run" in the exam bar) — an optional looping endless-runner
+- **Brain rot** (🧠 "Brain rot" in the exam bar) — an optional looping endless-runner
   (Pidge dodging ice-cream cones) in a panel to the right of each question, for anyone who
   focuses better with something moving on screen. Toggle it on/off; the choice is remembered.
 - **Pidge the pigeon** greets you on the home page and walks you through the **review**
