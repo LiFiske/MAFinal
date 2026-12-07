@@ -1,7 +1,7 @@
 # Cone & Confetti — Managerial Accounting Practice
 
-A timed, exam-style practice site built around the instructor's practice exam
-(**The Cone & Confetti Co.** — 10 multiple-choice + 5 problems, 100 points).
+A timed, exam-style practice site built around the instructor's practice-exam bank
+(**The Cone & Confetti Co.** — 15 multiple-choice + 7 problems).
 `index.html` is the exam app; the older flashcard tool lives at `flashcards.html`.
 
 ## What it does
@@ -18,7 +18,9 @@ A timed, exam-style practice site built around the instructor's practice exam
   arithmetic, with Enter/↑/↓ navigation.
 - **Self-graded problems** — compare your work to the worked solution and award yourself
   full / partial / no credit (multiple choice is graded automatically).
-- **Leaderboard** — arcade-style: enter up to 5 initials; a separate board per exam length.
+- **Focus runner** (🏃 "Focus run" in the exam bar) — an optional looping endless-runner
+  (Pidge dodging ice-cream cones) in a panel to the right of each question, for anyone who
+  focuses better with something moving on screen. Toggle it on/off; the choice is remembered.
 - **Pidge the pigeon** greets you on the home page and walks you through the **review**
   (a green/red grid of every question; click any to see your answer vs. the solution),
   pointing out what to work on.
@@ -33,26 +35,10 @@ examapp.js            engine: screens, timer, audio, scoring, review
 calculator.js         keyboard calculator
 spreadsheet.js        mini-spreadsheet + formula engine
 mascot.js             Pidge (the pigeon SVG + speech)
-leaderboard.js        leaderboard store (local or shared)
-config.js             leaderboard configuration  ← edit to turn on the shared board
-setup-leaderboard.html one-click helper to create the shared store
+brainrot.js           the "Focus run" endless-runner animation
 endtimer.mp3          the end-of-section sound
 flashcards.html + questions*.js + app.js + styles.css   the earlier flashcard tool
 ```
-
-## Leaderboard: local vs. shared
-
-Out of the box the leaderboard is **per-device** (saved in each browser — works instantly,
-no setup). To make it **shared** so classmates see one combined board:
-
-1. Open **`setup-leaderboard.html`** in your browser and click *Create shared leaderboard*.
-2. Copy the ID it shows you.
-3. In **`config.js`**, set `mode: "jsonblob"` and paste the ID into `jsonblobId`.
-4. Commit & push. The board is now shared for everyone.
-
-(The shared store is a free, keyless JSON blob. If you'd rather use something more durable,
-the same `config.js` / `leaderboard.js` can point at any JSON endpoint — e.g. a free
-Supabase table.)
 
 ## Hosting
 

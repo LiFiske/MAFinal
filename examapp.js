@@ -6,6 +6,7 @@
   var EXAM = window.EXAM;
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var brainrotOn = (function () { try { return localStorage.getItem("cc.brainrot") === "1"; } catch (e) { return false; } })();
 
   /* ----------------------------- state ----------------------------- */
   var S = {};
@@ -46,7 +47,18 @@
     var calcOn = (id === "screen-exam" || id === "screen-selfgrade" || id === "screen-review");
     $("calcToggle").hidden = !calcOn;
     if (!calcOn) window.Calc.toggle(false);
+    if (id === "screen-exam") applyBrainrot();
+    else if (window.BrainRot) window.BrainRot.stop();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function applyBrainrot() {
+    var panel = $("brainrotPanel"), btn = $("brToggle");
+    if (btn) btn.classList.toggle("active", brainrotOn);
+    if (!panel) return;
+    panel.hidden = !brainrotOn;
+    var onExam = $("screen-exam").classList.contains("active");
+    if (brainrotOn && onExam && window.BrainRot) window.BrainRot.start($("brCanvas"));
+    else if (window.BrainRot) window.BrainRot.stop();
   }
 
   /* ----------------------------- toasts ----------------------------- */
@@ -113,7 +125,6 @@
     Array.prototype.forEach.call(document.querySelectorAll(".mode-card"), function (b) {
       b.addEventListener("click", function () { chooseMode(b.getAttribute("data-mode")); });
     });
-    $("homeLeaderboardBtn").addEventListener("click", function () { openLeaderboard("full", null); });
     $("readyBackBtn").addEventListener("click", function () { showScreen("screen-home"); });
     $("startExamBtn").addEventListener("click", startPartI);
   }
@@ -321,75 +332,6 @@
     showScreen("screen-score");
   }
 
-  /* ============================= LEADERBOARD ENTRY ============================= */
-  function renderLbEntry() {
-    var s = S.lastScore;
-    $("lbentryScore").textContent = s.total + " / " + s.max + " (" + s.pct + "%) · " + S.cfg.label;
-    var inp = $("initialsInput"); inp.value = ""; $("lbentryStatus").textContent = "";
-    showScreen("screen-lbentry");
-    setTimeout(function () { inp.focus(); }, 60);
-    inp.oninput = function () { inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); };
-    inp.onkeydown = function (e) { if (e.key === "Enter") submitScore(); };
-  }
-  function submitScore() {
-    var inp = $("initialsInput");
-    var ini = (inp.value || "").trim();
-    if (ini.length < 1) { ini = "???"; }
-    var s = S.lastScore;
-    S.myEntryId = "e" + Date.now() + Math.floor(Math.random() * 1000);
-    var entry = { id: S.myEntryId, initials: ini, score: s.total, max: s.max, pct: s.pct,
-      mode: S.mode, date: new Date().toISOString() };
-    $("lbentryStatus").textContent = "Saving…";
-    window.Leaderboard.submit(S.mode, entry).then(function (res) {
-      var note = res.shared ? (res.offline ? "Saved on this device (couldn't reach the shared board)." : "Posted to the shared board!") : "Saved to this device's board.";
-      openLeaderboard(S.mode, S.myEntryId, note, res.board, res.shared, res.offline);
-    });
-  }
-
-  /* ============================= LEADERBOARD VIEW ============================= */
-  var lbCache = null, lbShared = false, lbOffline = false;
-  function openLeaderboard(tab, highlightId, note, preBoard, preShared, preOffline) {
-    showScreen("screen-leaderboard");
-    $("lbStatus").textContent = note || "Loading…";
-    Array.prototype.forEach.call($("lbTabs").children, function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === tab);
-    });
-    function paint() {
-      renderLbList(tab, highlightId);
-      if (!note) $("lbStatus").textContent = statusLine();
-    }
-    if (preBoard) {               // use the board returned from submit (robust if storage is blocked)
-      lbCache = preBoard; lbShared = preShared; lbOffline = preOffline; paint();
-    } else {
-      window.Leaderboard.get().then(function (res) {
-        lbCache = res.board; lbShared = res.shared; lbOffline = res.offline; paint();
-      });
-    }
-    $("lbReviewBtn").hidden = !S.lastScore;
-    $("lbReviewBtn").onclick = renderReview;
-    $("lbHomeBtn").onclick = function () { showScreen("screen-home"); };
-  }
-  function renderLbList(tab, highlightId) {
-    Array.prototype.forEach.call($("lbTabs").children, function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === tab);
-      b.onclick = function () { renderLbList(b.getAttribute("data-tab"), highlightId); $("lbStatus").textContent = statusLine(); };
-    });
-    var list = window.Leaderboard.rank((lbCache && lbCache[tab]) || []);
-    var ol = $("lbList"); ol.innerHTML = "";
-    if (!list.length) { ol.innerHTML = '<div class="lb-empty">No scores yet — be the first!</div>'; return; }
-    list.slice(0, 50).forEach(function (e, i) {
-      var li = el("li", (i === 0 ? "top1 " : "") + (e.id && e.id === highlightId ? "me" : ""));
-      li.innerHTML = '<span class="rk">' + (i === 0 ? "👑" : (i + 1)) + '</span>' +
-        '<span class="ini">' + escapeHtml(e.initials || "???") + '</span>' +
-        '<span class="sc">' + e.score + "/" + e.max + " · " + e.pct + "%</span>";
-      ol.appendChild(li);
-    });
-  }
-  function statusLine() {
-    return lbShared ? (lbOffline ? "Shared board unreachable — showing this device's scores." : "🌐 Shared board")
-      : "📱 This device only — see the setup note to share with classmates.";
-  }
-
   /* ============================= REVIEW ============================= */
   function renderReview() {
     if (!S.lastScore) return;
@@ -465,10 +407,14 @@
     $("nextBtn").addEventListener("click", function () { nav(1); });
     $("skipBreakBtn").addEventListener("click", function () { stopTimer(); startPartII(); });
     $("selfgradeContinue").addEventListener("click", function () { computeScore(); renderScore(); });
-    $("toLeaderboardBtn").addEventListener("click", renderLbEntry);
     $("scoreReviewBtn").addEventListener("click", renderReview);
-    $("submitScoreBtn").addEventListener("click", submitScore);
+    $("scoreHomeBtn").addEventListener("click", function () { showScreen("screen-home"); });
     $("calcToggle").addEventListener("click", function () { window.Calc.toggle(); });
+    $("brToggle").addEventListener("click", function () {
+      brainrotOn = !brainrotOn;
+      try { localStorage.setItem("cc.brainrot", brainrotOn ? "1" : "0"); } catch (e) {}
+      applyBrainrot();
+    });
     document.addEventListener("keydown", function (e) {
       if ($("screen-exam").classList.contains("active")) {
         if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;

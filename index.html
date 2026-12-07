@@ -46,7 +46,6 @@
         </button>
       </div>
       <div class="home-links">
-        <button class="link-btn" id="homeLeaderboardBtn">🏆 Leaderboard</button>
         <a class="link-btn" href="flashcards.html">📇 Flashcard practice (Ch 1–14)</a>
       </div>
     </section>
@@ -69,11 +68,18 @@
         <div class="et-left"><span class="part-label" id="partLabel"></span></div>
         <div class="et-timer" id="timer">--:--</div>
         <div class="et-right">
+          <button class="btn small" id="brToggle" title="Toggle the focus runner">🏃 Focus run</button>
           <button class="btn small danger" id="finishPartBtn">Finish section</button>
         </div>
       </div>
       <div class="palette" id="palette"></div>
-      <div id="examBody"></div>
+      <div class="exam-main">
+        <div id="examBody"></div>
+        <aside class="brainrot" id="brainrotPanel" hidden>
+          <canvas id="brCanvas"></canvas>
+          <div class="br-label">Pidge Run — just vibes</div>
+        </aside>
+      </div>
       <div class="exam-nav">
         <button class="btn ghost" id="prevBtn">‹ Prev</button>
         <span id="examProgress"></span>
@@ -111,40 +117,9 @@
         <div class="score-big" id="scoreBig"></div>
         <div class="score-breakdown" id="scoreBreakdown"></div>
         <div class="row-btns center">
-          <button class="btn primary" id="toLeaderboardBtn">Enter leaderboard →</button>
-          <button class="btn ghost" id="scoreReviewBtn">Skip to review</button>
+          <button class="btn primary" id="scoreReviewBtn">Review answers →</button>
+          <button class="btn ghost" id="scoreHomeBtn">Home</button>
         </div>
-      </div>
-    </section>
-
-    <!-- ===================== LEADERBOARD ENTRY ===================== -->
-    <section class="screen" id="screen-lbentry">
-      <div class="card arcade">
-        <h2>High score!</h2>
-        <div class="arcade-score" id="lbentryScore"></div>
-        <p>Enter your initials:</p>
-        <input id="initialsInput" class="arcade-input" maxlength="5" autocomplete="off"
-               spellcheck="false" placeholder="AAA">
-        <div class="row-btns center">
-          <button class="btn primary" id="submitScoreBtn">Submit ★</button>
-        </div>
-        <div class="lb-status" id="lbentryStatus"></div>
-      </div>
-    </section>
-
-    <!-- ===================== LEADERBOARD ===================== -->
-    <section class="screen" id="screen-leaderboard">
-      <h2 class="screen-h">🏆 Leaderboard</h2>
-      <div class="lb-tabs" id="lbTabs">
-        <button data-tab="full" class="active">Full</button>
-        <button data-tab="half">Half</button>
-        <button data-tab="quarter">Quarter</button>
-      </div>
-      <div class="lb-status" id="lbStatus"></div>
-      <ol class="lb-list" id="lbList"></ol>
-      <div class="row-btns center">
-        <button class="btn primary" id="lbReviewBtn">Review answers →</button>
-        <button class="btn ghost" id="lbHomeBtn">Home</button>
       </div>
     </section>
 
@@ -165,12 +140,11 @@
 
   </main>
 
-  <script src="config.js"></script>
   <script src="examdata.js"></script>
-  <script src="leaderboard.js"></script>
   <script src="calculator.js"></script>
   <script src="spreadsheet.js"></script>
   <script src="mascot.js"></script>
+  <script src="brainrot.js"></script>
   <script src="examapp.js"></script>
 </body>
 </html>
