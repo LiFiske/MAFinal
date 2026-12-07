@@ -1,6 +1,6 @@
 /* =========================================================================
-   Pidge Run — an ambient endless-runner for the "focus / brain-rot" panel.
-   Pure canvas, no input: Pidge auto-runs and auto-jumps over ice-cream cones,
+   Pidgey Run — an ambient endless-runner for the "focus / brain-rot" panel.
+   Pure canvas, no input: Pidgey auto-runs and auto-jumps over ice-cream cones,
    grabs coins, confetti drifts by. Just motion to rest your eyes on.
    window.BrainRot.start(canvas) / .stop()
    ========================================================================= */

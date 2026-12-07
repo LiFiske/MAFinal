@@ -114,7 +114,7 @@
   function initHome() {
     $("homePidge").innerHTML = window.Pigeon.svg();
     window.Pigeon.bubble("#homeBubble",
-      "Hi, I'm <b>Pidge</b>! Pick an exam length and I'll time you. Meet me at the review. 🐦");
+      "Hi, I'm <b>Pidgey</b>! Pick an exam length and I'll time you. Meet me at the review. 🐦");
     ["full", "half", "quarter"].forEach(function (m) {
       var mode = EXAM.modes[m];
       var total = mode.mcMin + mode.breakMin + mode.probMin;

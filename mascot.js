@@ -1,5 +1,5 @@
 /* =========================================================================
-   Pidge — a grey pigeon in a green & grey scarf. Study guide & review buddy.
+   Pidgey — a grey pigeon in a green & grey scarf. Study guide & review buddy.
    window.Pigeon.svg()  -> SVG markup string
    window.Pigeon.bubble(selector, text)  -> set speech text with a pop
    ========================================================================= */
@@ -7,7 +7,7 @@
   "use strict";
 
   var SVG = [
-    '<svg class="pidge" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pidge the pigeon">',
+    '<svg class="pidge" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pidgey the pigeon">',
     // feet
     '<g stroke="#e9933b" stroke-width="4" stroke-linecap="round" fill="none">',
     '<path d="M84 196 v16 M84 212 l-8 7 M84 212 l0 9 M84 212 l8 7"/>',

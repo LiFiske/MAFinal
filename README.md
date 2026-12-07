@@ -19,9 +19,9 @@ A timed, exam-style practice site built around the instructor's practice-exam ba
 - **Self-graded problems** — compare your work to the worked solution and award yourself
   full / partial / no credit (multiple choice is graded automatically).
 - **Brain rot** (🧠 "Brain rot" in the exam bar) — an optional looping endless-runner
-  (Pidge dodging ice-cream cones) in a panel to the right of each question, for anyone who
+  (Pidgey dodging ice-cream cones) in a panel to the right of each question, for anyone who
   focuses better with something moving on screen. Toggle it on/off; the choice is remembered.
-- **Pidge the pigeon** greets you on the home page and walks you through the **review**
+- **Pidgey the pigeon** greets you on the home page and walks you through the **review**
   (a green/red grid of every question; click any to see your answer vs. the solution),
   pointing out what to work on.
 
@@ -34,7 +34,7 @@ examdata.js           exam content: MC, answer key, problems, worked solutions, 
 examapp.js            engine: screens, timer, audio, scoring, review
 calculator.js         keyboard calculator
 spreadsheet.js        mini-spreadsheet + formula engine
-mascot.js             Pidge (the pigeon SVG + speech)
+mascot.js             Pidgey (the pigeon SVG + speech)
 brainrot.js           the "Focus run" endless-runner animation
 endtimer.mp3          the end-of-section sound
 flashcards.html + questions*.js + app.js + styles.css   the earlier flashcard tool
