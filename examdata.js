@@ -1,12 +1,14 @@
 /* =========================================================================
    THE CONE & CONFETTI CO. — Managerial Accounting Practice Exam
-   Content extracted from the instructor's practice exam + solutions.
-   MC answer index is 0-based (0=A). Point values: MC 4 each; problems vary.
+   Full question bank from the instructor's solutions document:
+   15 multiple choice (4 pts each) + 7 problems, in the instructor's order.
+   (The handed-out "student version" used a 10-MC / 5-problem subset of this.)
+   MC answer index is 0-based (0=A).
    ========================================================================= */
 window.EXAM = {
   company: "The Cone & Confetti Co.",
 
-  /* ----------------------------- MULTIPLE CHOICE ----------------------------- */
+  /* ----------------------------- MULTIPLE CHOICE (15) ----------------------------- */
   mc: [
     {
       id: "mc1", topic: "Opportunity cost", points: 4,
@@ -53,6 +55,39 @@ window.EXAM = {
         instead of being expensed, so reported operating income can rise even without more sales.`
     },
     {
+      id: "mc11", topic: "Variable costing & break-even", points: 4,
+      stem: `Why is a <strong>variable costing</strong> income statement more useful than a full
+        (absorption) costing statement when performing <strong>break-even analysis</strong>?`,
+      options: [
+        "Variable costing excludes fixed manufacturing overhead from operating income.",
+        "Full costing treats all manufacturing costs as fixed costs.",
+        "Variable costing separates fixed and variable costs, so management can readily determine the contribution margin.",
+        "Full costing excludes selling and administrative expenses from operating income."
+      ],
+      answer: 2,
+      explanation: `Break-even analysis needs contribution margin and total fixed costs. Variable
+        costing organizes costs by <em>behavior</em> (variable vs. fixed), making both easy to read;
+        full costing buries fixed overhead inside product cost.`
+    },
+    {
+      id: "mc12", topic: "Plantwide vs. departmental overhead", points: 4,
+      stem: `Overhead is allocated with a <strong>single plantwide rate</strong> on direct labor hours.
+        Waffle cones spend heavy time in the high-overhead baking department; rainbow sprinkles spend
+        most of their time in the low-overhead packaging department; both use the <em>same</em> total
+        direct labor hours per unit. What is the likely impact of the single plantwide rate vs.
+        departmental rates?`,
+      options: [
+        "Waffle cones are overcosted, and rainbow sprinkles are undercosted.",
+        "Waffle cones are undercosted, and rainbow sprinkles are overcosted.",
+        "Both products are accurately costed because they require the same total direct labor hours.",
+        "Both products are undercosted because departmental overhead rates are not used."
+      ],
+      answer: 1,
+      explanation: `A single DLH rate assigns both products the same overhead (same DLH). But waffle
+        cones actually consume the costly baking department, so they are <strong>undercosted</strong>;
+        rainbow sprinkles (cheap packaging) are <strong>overcosted</strong>.`
+    },
+    {
       id: "mc4", topic: "Customer profitability", points: 4,
       stem: `The company earned <strong>$40,000</strong> in annual sales from Sweet Scoops. Product
         costs are 70% of sales. Sweet Scoops placed 120 orders, 25% expedited. Order processing is
@@ -63,6 +98,33 @@ window.EXAM = {
       explanation: `Sales 40,000 − product cost (70% = 28,000) = gross profit 12,000. Less order
         processing (120 × $25 = 3,000), expedited (120 × 25% × $40 = 1,200), and CRM (2,000)
         → <strong>$5,800</strong>.`
+    },
+    {
+      id: "mc13", topic: "Activity-based pricing", points: 4,
+      stem: `The company considers <strong>activity-based pricing</strong> — a standard markup plus
+        separate fees for expedited orders, custom packaging, and last-minute changes. Which best
+        describes a potential benefit <em>and</em> drawback?`,
+      options: [
+        "It simplifies the pricing structure but reduces management's understanding of customer profitability.",
+        "It improves product quality but increases fixed manufacturing costs.",
+        "It increases customer profitability by eliminating the costs associated with customer-specific activities.",
+        "It encourages customers to reduce costly activities but may negatively affect customer relationships."
+      ],
+      answer: 3,
+      explanation: `Activity-based pricing recovers the cost of customer-specific activities and nudges
+        customers to curb them — but the added charges may be perceived negatively or push customers
+        to competitors.`
+    },
+    {
+      id: "mc14", topic: "Present value of cash flows", points: 4,
+      stem: `A new machine is expected to generate cash savings of <strong>$15,000</strong> at the end
+        of each year for five years, plus an <strong>$8,000</strong> salvage value at the end of year 5.
+        Required return 10%. What is the present value of the total expected future cash flows?
+        (5-yr, 10% annuity factor = 3.790787; year-5 single-sum factor = 0.620921.)`,
+      options: ["$56,862", "$61,829", "$64,862", "$83,000"],
+      answer: 1,
+      explanation: `Annuity: 15,000 × 3.790787 = $56,862. Salvage: 8,000 × 0.620921 = $4,967.
+        Total = <strong>$61,829</strong>.`
     },
     {
       id: "mc5", topic: "Sales budget", points: 4,
@@ -105,6 +167,21 @@ window.EXAM = {
       explanation: `NOPAT = 360,000 + 120,000 × (1 − 0.25) = $450,000. Invested capital =
         4,800,000 − 800,000 = $4,000,000. ROI = 450,000 ÷ 4,000,000 = <strong>11.25%</strong> —
         below the 12% required return.`
+    },
+    {
+      id: "mc15", topic: "Improving ROI", points: 4,
+      stem: `Which of the following actions could <strong>improve</strong> the company's return on
+        investment (ROI), assuming all other factors remain unchanged?`,
+      options: [
+        "Increasing operating expenses without increasing sales.",
+        "Increasing invested capital without increasing operating income.",
+        "Increasing sales while maintaining the same profit margin and invested capital.",
+        "Decreasing profit margin while maintaining the same investment turnover."
+      ],
+      answer: 2,
+      explanation: `ROI = profit margin × investment turnover. Increasing sales without increasing
+        invested capital raises <em>turnover</em>; with margin unchanged, ROI rises. The other
+        options cut margin or raise capital, lowering ROI.`
     },
     {
       id: "mc8", topic: "Statement of cash flows", points: 4,
@@ -150,10 +227,75 @@ window.EXAM = {
     }
   ],
 
-  /* ------------------------------- PROBLEMS -------------------------------- */
+  /* ------------------------------- PROBLEMS (7) -------------------------------- */
   problems: [
     {
-      id: "p1", num: 1, title: "Multiproduct Cost-Volume-Profit", points: 10,
+      id: "p6", num: 1, title: "Opportunity Costs (Special Order)", points: 10,
+      prompt: `
+        <p>The company has excess winter capacity and can produce a limited-edition sugar cone for a
+           regional ice cream chain. It can fulfill the order <strong>without</strong> affecting existing
+           sales or requiring more space or equipment.</p>
+        <table class="data"><tbody>
+          <tr><td>Estimated sales revenue</td><td>$85,000</td></tr>
+          <tr><td>Direct materials</td><td>$22,000</td></tr>
+          <tr><td>Additional production labor</td><td>$18,000</td></tr>
+          <tr><td>Packaging and shipping</td><td>$5,000</td></tr>
+          <tr><td>Allocated factory rent</td><td>$8,000</td></tr>
+          <tr><td>Depreciation on existing equipment</td><td>$6,000</td></tr>
+          <tr><td>Required product design and setup costs</td><td>$4,000</td></tr>
+          <tr><td>Previously incurred product development costs</td><td>$3,000</td></tr>
+        </tbody></table>
+        <p class="req"><strong>Required:</strong> Calculate the opportunity cost of <em>declining</em>
+           the order. Show your work.</p>`,
+      solution: `
+        <p>Only <strong>incremental</strong> (future, avoidable) items are relevant. Allocated factory
+           rent and existing-equipment depreciation don't change; the $3,000 prior development is a
+           sunk cost.</p>
+        <table class="data"><tbody>
+          <tr><td>Incremental revenue</td><td>$85,000</td></tr>
+          <tr><td>Direct materials</td><td>(22,000)</td></tr>
+          <tr><td>Additional production labor</td><td>(18,000)</td></tr>
+          <tr><td>Packaging and shipping</td><td>(5,000)</td></tr>
+          <tr><td>Product design and setup costs</td><td>(4,000)</td></tr>
+          <tr class="tot"><td>Opportunity cost of declining</td><td>$36,000</td></tr>
+        </tbody></table>
+        <p>Declining the order forgoes <strong>$36,000</strong> of incremental profit.</p>`
+    },
+    {
+      id: "p7", num: 2, title: "Incremental Analysis (Price Change)", points: 12,
+      prompt: `
+        <p>For rainbow sprinkles, management may cut the price from <strong>$5.00 to $4.50</strong>,
+           expecting annual volume to rise 20%. Current year (80,000 containers produced and sold):</p>
+        <table class="data"><tbody>
+          <tr><td>Sales revenue</td><td>$400,000</td></tr>
+          <tr><td>Direct materials</td><td>$64,000</td></tr>
+          <tr><td>Direct labor</td><td>$48,000</td></tr>
+          <tr><td>Variable manufacturing overhead</td><td>$24,000</td></tr>
+          <tr><td>Fixed manufacturing overhead</td><td>$100,000</td></tr>
+          <tr><td>Sales commissions (5% of revenue)</td><td>$20,000</td></tr>
+          <tr><td>Fixed administrative expenses</td><td>$40,000</td></tr>
+          <tr class="tot"><td>Operating income</td><td>$104,000</td></tr>
+        </tbody></table>
+        <p>DM and DL are variable; capacity is sufficient. The strategy requires an extra
+           <strong>$15,000</strong> of advertising; all other fixed costs are unchanged.</p>
+        <p class="req"><strong>Required:</strong> (a) expected change in annual operating income;
+           (b) should management implement it?</p>`,
+      solution: `
+        <p>New volume = 80,000 × 1.20 = 96,000 containers. Work it incrementally:</p>
+        <table class="data"><tbody>
+          <tr><td>Additional revenue (96,000 × $4.50 = 432,000 − 400,000)</td><td>$32,000</td></tr>
+          <tr><td>Additional direct materials (+20%)</td><td>(12,800)</td></tr>
+          <tr><td>Additional direct labor (+20%)</td><td>(9,600)</td></tr>
+          <tr><td>Additional variable overhead (+20%)</td><td>(4,800)</td></tr>
+          <tr><td>Additional sales commissions (5% × 432,000 − 20,000)</td><td>(1,600)</td></tr>
+          <tr><td>Additional advertising</td><td>(15,000)</td></tr>
+          <tr class="tot"><td>Incremental operating income (loss)</td><td>($11,800)</td></tr>
+        </tbody></table>
+        <p><strong>b. Do not implement.</strong> Even though volume rises 20% and revenue rises 8%,
+           operating income <em>falls</em> by $11,800.</p>`
+    },
+    {
+      id: "p1", num: 3, title: "Multiproduct Cost-Volume-Profit", points: 10,
       prompt: `
         <p>The company makes three products. Management's annual projections:</p>
         <table class="data">
@@ -198,7 +340,7 @@ window.EXAM = {
            <strong>$645,313</strong> (rounded).</p>`
     },
     {
-      id: "p2", num: 2, title: "Full vs. Variable Costing", points: 14,
+      id: "p2", num: 4, title: "Full vs. Variable Costing", points: 14,
       prompt: `
         <p>Produced 60,000 packages, sold 50,000 at $12 each. No beginning or WIP inventory.
            Fixed manufacturing overhead is allocated on actual units produced.</p>
@@ -245,7 +387,7 @@ window.EXAM = {
            10,000 units of ending inventory under absorption (10,000 × $2.40).</p>`
     },
     {
-      id: "p3", num: 3, title: "Activity-Based Costing", points: 12,
+      id: "p3", num: 5, title: "Activity-Based Costing", points: 12,
       prompt: `
         <p>Chocolate-dipped waffle cones: 25,000 produced, 23,000 sold, price $15.00, direct materials
            $3.50/unit, direct labor $2.00/unit. Overhead has historically been allocated on direct
@@ -275,7 +417,7 @@ window.EXAM = {
            rate misses the resources it really uses — risking overstated profitability or mispricing.</p>`
     },
     {
-      id: "p4", num: 4, title: "Dropping a Product Line", points: 12,
+      id: "p4", num: 6, title: "Dropping a Product Line", points: 12,
       prompt: `
         <p>Management is considering discontinuing the sugar cone line. Annual product-line statements:</p>
         <table class="data">
@@ -314,7 +456,7 @@ window.EXAM = {
            covers its avoidable costs and helps absorb unavoidable fixed costs.</p>`
     },
     {
-      id: "p5", num: 5, title: "Capital Budgeting (NPV)", points: 12,
+      id: "p5", num: 7, title: "Capital Budgeting (NPV)", points: 12,
       prompt: `
         <p>A new custom-sprinkles line needs $240,000 of equipment (4-year life, $40,000 salvage).
            Projections:</p>
@@ -367,13 +509,13 @@ window.EXAM = {
   ],
 
   /* ------------------------------ EXAM MODES ------------------------------- */
-  /* mcMin / breakMin / probMin are minutes for each segment. */
+  /* Indices point into mc[] and problems[] above. mcMin/breakMin/probMin = minutes. */
   modes: {
-    full:    { label: "Full exam",    mc: [0,1,2,3,4,5,6,7,8,9], problems: [0,1,2,3,4],
+    full:    { label: "Full exam",    mc: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14], problems: [0,1,2,3,4,5,6],
                mcMin: 60, breakMin: 10, probMin: 80 },
-    half:    { label: "Half exam",    mc: [0,1,2,3,4],           problems: [0,1],
+    half:    { label: "Half exam",    mc: [0,1,2,3,4,5,6,7],                     problems: [0,1,2],
                mcMin: 30, breakMin: 5,  probMin: 40 },
-    quarter: { label: "Quarter exam", mc: [0,1,2],               problems: [0],
-               mcMin: 15, breakMin: 2,  probMin: 20 }
+    quarter: { label: "Quarter exam", mc: [0,1,2,3],                            problems: [0,1],
+               mcMin: 15, breakMin: 3,  probMin: 20 }
   }
 };
